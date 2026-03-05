@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arul Sree Amman Internet — Boss Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito',sans-serif;background:#0A0500;min-height:100vh;overflow-x:hidden;}
+
+/* BG */
+#sky{position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse 70% 60% at 10% 0%,rgba(200,120,0,.3),transparent 70%),radial-gradient(ellipse 60% 70% at 90% 15%,rgba(160,80,0,.25),transparent 70%),radial-gradient(ellipse 80% 50% at 50% 100%,rgba(120,60,0,.28),transparent 70%),linear-gradient(160deg,#0A0500 0%,#1A0A00 35%,#0A0500 65%,#150800 100%);}
+.orb{position:absolute;border-radius:50%;filter:blur(100px);animation:orbDrift 12s ease-in-out infinite;}
+.o1{width:600px;height:600px;top:-150px;left:-150px;background:radial-gradient(#FF8800,#CC5500 60%,transparent);opacity:.35;animation-delay:0s;}
+.o2{width:500px;height:500px;top:20%;right:-120px;background:radial-gradient(#FFD700,#FF6600 60%,transparent);opacity:.28;animation-delay:-4s;}
+.o3{width:450px;height:450px;bottom:-100px;left:20%;background:radial-gradient(#FF6600,#AA3300 60%,transparent);opacity:.25;animation-delay:-8s;}
+.o4{width:350px;height:350px;bottom:5%;right:8%;background:radial-gradient(#FFAA00,#FF6600 60%,transparent);opacity:.28;animation-delay:-3s;}
+@keyframes orbDrift{0%,100%{transform:translate(0,0) scale(1);}33%{transform:translate(40px,-50px) scale(1.08);}66%{transform:translate(-30px,30px) scale(.92);}}
+#grid{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(255,180,0,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,180,0,.04) 1px,transparent 1px);background-size:50px 50px;mask-image:radial-gradient(ellipse 90% 70% at 50% 50%,black 30%,transparent 100%);}
+.star{position:absolute;border-radius:50%;animation:twinkle linear infinite;}
+@keyframes twinkle{0%,100%{opacity:.12;transform:scale(.8);}50%{opacity:.7;transform:scale(1.3);}}
+
+/* LOCK SCREEN */
+#lockscreen{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.92);backdrop-filter:blur(20px);}
+.lock-box{background:linear-gradient(145deg,rgba(255,140,0,.12),rgba(200,80,0,.08));border:2px solid rgba(255,160,0,.3);border-radius:28px;padding:52px 44px;text-align:center;max-width:400px;width:100%;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(255,140,0,.1);}
+.lock-icon{font-size:60px;margin-bottom:20px;animation:lockFloat 2s ease-in-out infinite;}
+@keyframes lockFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+.lock-title{font-family:'Baloo 2',sans-serif;font-size:28px;font-weight:800;background:linear-gradient(90deg,#FFD700,#FF8800);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px;}
+.lock-sub{color:rgba(255,180,100,.5);font-size:13px;font-weight:700;margin-bottom:32px;line-height:1.6;}
+.lock-input{width:100%;background:rgba(255,140,0,.1);border:2.5px solid rgba(255,140,0,.25);border-radius:13px;padding:14px 18px;color:#FFD700;font-family:'Baloo 2',sans-serif;font-size:20px;font-weight:800;text-align:center;letter-spacing:6px;outline:none;transition:all .25s;}
+.lock-input:focus{border-color:#FFD700;background:rgba(255,200,0,.12);box-shadow:0 0 24px rgba(255,200,0,.2);}
+.lock-btn{margin-top:18px;width:100%;padding:15px;border-radius:14px;border:none;background:linear-gradient(135deg,#FF8800,#FFD700);color:#0A0500;font-family:'Baloo 2',sans-serif;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 8px 0 #664400,0 10px 26px rgba(200,100,0,.45);transition:all .2s;}
+.lock-btn:hover{transform:translateY(-3px);box-shadow:0 11px 0 #664400,0 14px 32px rgba(200,100,0,.55);}
+.lock-btn:active{transform:translateY(4px);box-shadow:0 2px 0 #664400;}
+.lock-err{color:#FF6666;font-size:12px;font-weight:800;margin-top:10px;display:none;}
+
+/* APP */
+.app{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:36px 20px 100px;}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:44px;}
+.logo{display:flex;align-items:center;gap:16px;}
+.logo-gem{width:68px;height:68px;border-radius:20px;background:linear-gradient(135deg,#FF8800,#FFD700,#FF6600);display:flex;align-items:center;justify-content:center;font-size:32px;box-shadow:0 0 0 3px rgba(255,200,0,.4),0 0 30px rgba(255,140,0,.7),0 10px 0 #664400,0 14px 28px rgba(0,0,0,.55),inset 0 3px 6px rgba(255,255,255,.5);animation:gemFloat 3.5s ease-in-out infinite;}
+@keyframes gemFloat{0%,100%{transform:translateY(0) rotateX(8deg) rotateY(-6deg);}50%{transform:translateY(-7px) rotateX(8deg) rotateY(-6deg);}}
+.logo-words{line-height:1.15;}
+.logo-title{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:19px;background:linear-gradient(90deg,#FFD700 0%,#FF8800 40%,#FF4400 80%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.logo-sub{font-size:10px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,200,100,.35);}
+.header-right{display:flex;align-items:center;gap:12px;}
+.cust-link{display:flex;align-items:center;gap:7px;padding:9px 18px;border-radius:50px;background:rgba(255,140,0,.1);border:2px solid rgba(255,140,0,.25);font-size:11px;font-weight:900;color:#FFAA66;letter-spacing:1px;text-transform:uppercase;text-decoration:none;transition:all .2s;}
+.cust-link:hover{border-color:#FFD700;color:#FFD700;background:rgba(255,200,0,.15);}
+.boss-badge{display:flex;align-items:center;gap:8px;padding:9px 20px;border-radius:50px;background:rgba(255,180,0,.12);border:2px solid rgba(255,180,0,.4);font-size:11px;font-weight:900;color:#FFD700;letter-spacing:1.5px;text-transform:uppercase;}
+.pulse-dot{width:9px;height:9px;border-radius:50%;background:#FFD700;box-shadow:0 0 12px #FFD700;animation:pulseDot 1.4s ease-in-out infinite;}
+@keyframes pulseDot{0%,100%{transform:scale(1);box-shadow:0 0 8px #FFD700;}50%{transform:scale(1.6);box-shadow:0 0 22px #FFD700,0 0 40px rgba(255,215,0,.4);}}
+
+/* STATS ROW */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;margin-bottom:36px;}
+.stat-card{border-radius:22px;padding:24px 22px;position:relative;overflow:hidden;border:2px solid rgba(255,160,0,.2);backdrop-filter:blur(16px);box-shadow:0 14px 0 rgba(0,0,0,.3),0 18px 40px rgba(0,0,0,.3),inset 0 2px 0 rgba(255,200,0,.15);animation:cardUp .5s cubic-bezier(.34,1.3,.64,1) both;}
+@keyframes cardUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+.stat-card:nth-child(1){background:linear-gradient(145deg,rgba(255,140,0,.18),rgba(180,80,0,.12));animation-delay:.05s;}
+.stat-card:nth-child(2){background:linear-gradient(145deg,rgba(255,50,50,.15),rgba(150,0,0,.12));animation-delay:.1s;}
+.stat-card:nth-child(3){background:linear-gradient(145deg,rgba(0,180,80,.15),rgba(0,100,40,.12));animation-delay:.15s;}
+.stat-card:nth-child(4){background:linear-gradient(145deg,rgba(0,150,255,.15),rgba(0,80,150,.12));animation-delay:.2s;}
+.stat-card:nth-child(5){background:linear-gradient(145deg,rgba(180,0,200,.15),rgba(100,0,120,.12));animation-delay:.25s;}
+.stat-icon{font-size:28px;margin-bottom:10px;}
+.stat-val{font-family:'Baloo 2',sans-serif;font-size:38px;font-weight:800;color:#fff;line-height:1;margin-bottom:4px;}
+.stat-lbl{font-size:11px;font-weight:800;color:rgba(255,200,150,.45);letter-spacing:1px;text-transform:uppercase;}
+
+/* CARD */
+.card{border-radius:28px;padding:36px;margin-bottom:28px;position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(255,140,0,.1) 0%,rgba(160,80,0,.07) 50%,rgba(255,100,0,.09) 100%);border:2px solid rgba(255,140,0,.2);backdrop-filter:blur(28px);box-shadow:0 24px 0 rgba(0,0,0,.3),0 30px 60px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,200,0,.18);animation:cardUp .6s cubic-bezier(.34,1.3,.64,1) both;}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#FF8800,#FFD700,#FF4400,#FFD700,#FF8800);background-size:400% 100%;animation:rainbowMove 4s linear infinite;border-radius:28px 28px 0 0;}
+@keyframes rainbowMove{0%{background-position:0%;}100%{background-position:400%;}}
+.ch{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:22px;color:#fff;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;gap:14px;}
+.ch-left{display:flex;align-items:center;gap:14px;}
+.chi{width:48px;height:48px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:22px;background:linear-gradient(135deg,#FF8800,#FFD700);box-shadow:0 8px 0 rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.35);}
+
+/* FILTER BAR */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px;align-items:center;}
+.filter-btn{padding:8px 18px;border-radius:30px;border:2px solid rgba(255,160,0,.2);background:rgba(255,140,0,.08);color:rgba(255,200,150,.6);font-family:'Nunito',sans-serif;font-size:12px;font-weight:800;cursor:pointer;transition:all .2s;letter-spacing:.5px;}
+.filter-btn:hover{border-color:rgba(255,200,0,.4);color:#FFD700;}
+.filter-btn.active{background:linear-gradient(135deg,#FF8800,#FFD700);color:#0A0500;border-color:#FFD700;box-shadow:0 4px 0 #664400,0 6px 14px rgba(200,100,0,.4);}
+.search-box{flex:1;min-width:200px;background:rgba(255,140,0,.08);border:2px solid rgba(255,160,0,.2);border-radius:12px;padding:10px 16px;color:#fff;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;outline:none;}
+.search-box::placeholder{color:rgba(255,180,100,.35);}
+.search-box:focus{border-color:rgba(255,200,0,.4);background:rgba(255,140,0,.12);}
+.refresh-btn{padding:10px 18px;border-radius:12px;border:none;background:linear-gradient(135deg,#FF8800,#FFD700);color:#0A0500;font-family:'Baloo 2',sans-serif;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #664400;transition:all .2s;}
+.refresh-btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 #664400;}
+.refresh-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #664400;}
+
+/* TABLE */
+.tbl-wrap{overflow-x:auto;border-radius:16px;}
+table{width:100%;border-collapse:collapse;min-width:700px;}
+thead tr{background:rgba(255,140,0,.12);border-bottom:2px solid rgba(255,160,0,.2);}
+thead th{padding:14px 16px;text-align:left;font-size:10px;font-weight:900;color:rgba(255,200,100,.55);letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;}
+tbody tr{border-bottom:1px solid rgba(255,140,0,.08);transition:background .2s;}
+tbody tr:hover{background:rgba(255,140,0,.06);}
+tbody td{padding:14px 16px;font-size:13px;font-weight:700;color:rgba(255,220,190,.85);vertical-align:middle;}
+.ref-badge{display:inline-block;background:rgba(255,200,0,.15);color:#FFD700;font-family:'Baloo 2',sans-serif;font-size:11px;font-weight:800;padding:3px 10px;border-radius:8px;letter-spacing:1px;border:1px solid rgba(255,200,0,.25);}
+.partner-tag{display:inline-block;font-size:10px;font-weight:900;padding:3px 10px;border-radius:8px;letter-spacing:.5px;text-transform:uppercase;}
+.pt-bsnl{background:rgba(30,60,200,.3);color:#88AAFF;border:1px solid rgba(30,60,200,.3);}
+.pt-rainbow{background:rgba(180,0,100,.3);color:#FF88CC;border:1px solid rgba(180,0,100,.3);}
+.pt-railwire{background:rgba(0,140,50,.3);color:#88FFB8;border:1px solid rgba(0,140,50,.3);}
+.status-tag{display:inline-block;font-size:10px;font-weight:900;padding:4px 12px;border-radius:20px;letter-spacing:.5px;cursor:pointer;transition:all .2s;}
+.st-pending{background:rgba(255,180,0,.15);color:#FFD700;border:2px solid rgba(255,180,0,.3);}
+.st-confirmed{background:rgba(0,200,100,.12);color:#00EE77;border:2px solid rgba(0,200,100,.25);}
+.st-installed{background:rgba(0,150,255,.12);color:#44CCFF;border:2px solid rgba(0,150,255,.25);}
+.st-cancelled{background:rgba(255,50,50,.12);color:#FF6666;border:2px solid rgba(255,50,50,.25);}
+.action-btn{padding:6px 12px;border-radius:8px;border:none;font-family:'Nunito',sans-serif;font-size:11px;font-weight:800;cursor:pointer;transition:all .2s;margin-right:4px;}
+.btn-view{background:rgba(255,180,0,.15);color:#FFD700;border:1px solid rgba(255,180,0,.25);}
+.btn-view:hover{background:rgba(255,180,0,.28);transform:translateY(-1px);}
+.btn-del{background:rgba(255,50,50,.12);color:#FF6666;border:1px solid rgba(255,50,50,.2);}
+.btn-del:hover{background:rgba(255,50,50,.25);transform:translateY(-1px);}
+
+/* EMPTY STATE */
+.empty{text-align:center;padding:60px 20px;}
+.empty-icon{font-size:64px;margin-bottom:16px;opacity:.5;}
+.empty-msg{font-family:'Baloo 2',sans-serif;font-size:22px;font-weight:800;color:rgba(255,180,100,.4);margin-bottom:8px;}
+.empty-sub{font-size:13px;color:rgba(255,180,100,.25);font-weight:700;}
+
+/* MODAL */
+#modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.75);backdrop-filter:blur(12px);}
+#modal.show{display:flex;}
+.modal-box{background:linear-gradient(145deg,#1A0800,#2A1000);border:2px solid rgba(255,160,0,.3);border-radius:24px;padding:36px;max-width:540px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 60px rgba(255,140,0,.1);}
+.modal-box::before{content:'';display:block;height:4px;margin:-36px -36px 28px;background:linear-gradient(90deg,#FF8800,#FFD700,#FF4400,#FFD700,#FF8800);background-size:400% 100%;animation:rainbowMove 4s linear infinite;border-radius:22px 22px 0 0;}
+.modal-title{font-family:'Baloo 2',sans-serif;font-size:22px;font-weight:800;color:#FFD700;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;}
+.modal-close{background:rgba(255,50,50,.15);border:1.5px solid rgba(255,50,50,.3);border-radius:8px;color:#FF8888;font-size:16px;font-weight:900;padding:4px 10px;cursor:pointer;transition:all .2s;}
+.modal-close:hover{background:rgba(255,50,50,.3);color:#fff;}
+.mrow{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(255,140,0,.1);font-size:13px;}
+.mrow:last-child{border-bottom:none;}
+.ml{color:rgba(255,180,100,.45);font-weight:700;}
+.mv{color:#fff;font-weight:800;text-align:right;max-width:65%;}
+.status-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;}
+.sbtn{flex:1;min-width:110px;padding:11px;border-radius:12px;border:none;font-family:'Baloo 2',sans-serif;font-size:13px;font-weight:800;cursor:pointer;transition:all .2s;box-shadow:0 4px 0 rgba(0,0,0,.3);}
+.sbtn:hover{transform:translateY(-2px);}
+.sbtn:active{transform:translateY(2px);}
+.sbtn-pending{background:linear-gradient(135deg,#CC8800,#FFD700);color:#0A0500;}
+.sbtn-confirmed{background:linear-gradient(135deg,#008844,#00EE77);color:#fff;}
+.sbtn-installed{background:linear-gradient(135deg,#005599,#00AAFF);color:#fff;}
+.sbtn-cancelled{background:linear-gradient(135deg,#880000,#FF3300);color:#fff;}
+.no-bookings{display:none;}
+
+@media(max-width:720px){.stats{grid-template-columns:1fr 1fr;}.ch{flex-direction:column;align-items:flex-start;}.filters{flex-direction:column;}.search-box{width:100%;}.app{padding:24px 14px 80px;}.card{padding:24px 16px;}}
+</style>
+</head>
+<body>
+<div id="sky"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="orb o4"></div></div>
+<div id="grid"></div>
+
+<!-- LOCK SCREEN -->
+<div id="lockscreen">
+  <div class="lock-box">
+    <div class="lock-icon">👑</div>
+    <div class="lock-title">Boss Portal</div>
+    <div class="lock-sub">Arul Sree Amman Internet<br>Enter your access PIN to continue</div>
+    <input class="lock-input" type="password" id="pin-input" placeholder="••••" maxlength="6" oninput="clearPinErr()" onkeydown="if(event.key==='Enter')checkPin()">
+    <button class="lock-btn" onclick="checkPin()">🔓 Enter Dashboard</button>
+    <div class="lock-err" id="pin-err">❌ Incorrect PIN. Try again.</div>
+    <div style="margin-top:16px;font-size:11px;color:rgba(255,180,100,.3);font-weight:700;">Default PIN: 1234</div>
+  </div>
+</div>
+
+<div class="app" id="main-app" style="display:none">
+<header>
+  <div class="logo">
+    <div class="logo-gem">👑</div>
+    <div class="logo-words">
+      <div class="logo-title">Arul Sree Amman Internet</div>
+      <div class="logo-sub">Boss Dashboard</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <a href="customer-portal.html" class="cust-link">📱 Customer Portal</a>
+    <div class="boss-badge"><div class="pulse-dot"></div>Live Dashboard</div>
+  </div>
+</header>
+
+<!-- STATS -->
+<div class="stats" id="stats-row">
+  <div class="stat-card"><div class="stat-icon">📋</div><div class="stat-val" id="s-total">0</div><div class="stat-lbl">Total Bookings</div></div>
+  <div class="stat-card"><div class="stat-icon">⏳</div><div class="stat-val" id="s-pending">0</div><div class="stat-lbl">Pending</div></div>
+  <div class="stat-card"><div class="stat-icon">✅</div><div class="stat-val" id="s-confirmed">0</div><div class="stat-lbl">Confirmed</div></div>
+  <div class="stat-card"><div class="stat-icon">🔌</div><div class="stat-val" id="s-installed">0</div><div class="stat-lbl">Installed</div></div>
+  <div class="stat-card"><div class="stat-icon">💰</div><div class="stat-val" id="s-revenue" style="font-size:24px">₹0</div><div class="stat-lbl">Monthly Revenue</div></div>
+</div>
+
+<!-- BOOKINGS TABLE -->
+<div class="card">
+  <div class="ch">
+    <div class="ch-left"><div class="chi">📋</div>All Bookings</div>
+    <button class="refresh-btn" onclick="loadBookings()">🔄 Refresh</button>
+  </div>
+  <div class="filters">
+    <button class="filter-btn active" data-f="all" onclick="setFilter(this,'all')">All</button>
+    <button class="filter-btn" data-f="Pending" onclick="setFilter(this,'Pending')">⏳ Pending</button>
+    <button class="filter-btn" data-f="Confirmed" onclick="setFilter(this,'Confirmed')">✅ Confirmed</button>
+    <button class="filter-btn" data-f="Installed" onclick="setFilter(this,'Installed')">🔌 Installed</button>
+    <button class="filter-btn" data-f="Cancelled" onclick="setFilter(this,'Cancelled')">❌ Cancelled</button>
+    <input class="search-box" id="search" placeholder="🔍 Search name, ref, phone..." oninput="renderTable()">
+    <button class="refresh-btn" style="background:linear-gradient(135deg,#880000,#CC2200);" onclick="clearAll()">🗑 Clear All</button>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr>
+        <th>Ref #</th><th>Customer</th><th>Partner</th><th>Plan</th><th>Date</th><th>Time</th><th>Phone</th><th>Status</th><th>Actions</th>
+      </tr></thead>
+      <tbody id="tbl-body"></tbody>
+    </table>
+    <div class="empty" id="empty-state">
+      <div class="empty-icon">📭</div>
+      <div class="empty-msg">No Bookings Yet</div>
+      <div class="empty-sub">Bookings from the Customer Portal will appear here automatically</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- MODAL -->
+<div id="modal">
+  <div class="modal-box">
+    <div class="modal-title">
+      <span>📋 Booking Details</span>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div id="modal-content"></div>
+    <div class="status-btns">
+      <button class="sbtn sbtn-pending" onclick="setStatus('Pending')">⏳ Pending</button>
+      <button class="sbtn sbtn-confirmed" onclick="setStatus('Confirmed')">✅ Confirmed</button>
+      <button class="sbtn sbtn-installed" onclick="setStatus('Installed')">🔌 Installed</button>
+      <button class="sbtn sbtn-cancelled" onclick="setStatus('Cancelled')">❌ Cancelled</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const BOSS_PIN = '1234';
+let allBookings = [];
+let activeFilter = 'all';
+let activeRef = null;
+
+// ── PIN ──
+function checkPin(){
+  const pin = document.getElementById('pin-input').value;
+  if(pin === BOSS_PIN){
+    document.getElementById('lockscreen').style.display = 'none';
+    document.getElementById('main-app').style.display = 'block';
+    loadBookings();
+  } else {
+    document.getElementById('pin-err').style.display = 'block';
+    document.getElementById('pin-input').value = '';
+  }
+}
+function clearPinErr(){ document.getElementById('pin-err').style.display = 'none'; }
+document.getElementById('pin-input').addEventListener('keydown', e => { if(e.key === 'Enter') checkPin(); });
+
+// ── LOAD ──
+function loadBookings(){
+  allBookings = JSON.parse(localStorage.getItem('asa_bookings') || '[]');
+  updateStats();
+  renderTable();
+}
+
+// ── STATS ──
+function updateStats(){
+  const total = allBookings.length;
+  const pending = allBookings.filter(b=>b.status==='Pending').length;
+  const confirmed = allBookings.filter(b=>b.status==='Confirmed').length;
+  const installed = allBookings.filter(b=>b.status==='Installed').length;
+  // Estimate monthly revenue from installed + confirmed
+  let rev = 0;
+  allBookings.filter(b=>b.status==='Installed'||b.status==='Confirmed').forEach(b=>{
+    const n = parseInt((b.price||'').replace(/[^0-9]/g,'')) || 0;
+    rev += n;
+  });
+  animateNum('s-total', total);
+  animateNum('s-pending', pending);
+  animateNum('s-confirmed', confirmed);
+  animateNum('s-installed', installed);
+  document.getElementById('s-revenue').textContent = '₹' + rev.toLocaleString('en-IN');
+}
+function animateNum(id, target){
+  let cur = 0; const el = document.getElementById(id);
+  const step = Math.ceil(target / 20);
+  const t = setInterval(()=>{ cur = Math.min(cur + step, target); el.textContent = cur; if(cur >= target) clearInterval(t); }, 40);
+}
+
+// ── FILTER ──
+function setFilter(btn, f){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  activeFilter = f;
+  renderTable();
+}
+
+// ── RENDER TABLE ──
+function renderTable(){
+  const search = (document.getElementById('search').value || '').toLowerCase();
+  let data = [...allBookings];
+  if(activeFilter !== 'all') data = data.filter(b => b.status === activeFilter);
+  if(search) data = data.filter(b =>
+    (b.name||'').toLowerCase().includes(search) ||
+    (b.ref||'').toLowerCase().includes(search) ||
+    (b.phone||'').toLowerCase().includes(search) ||
+    (b.partner||'').toLowerCase().includes(search)
+  );
+  // Sort newest first
+  data.sort((a,b) => new Date(b.bookedAt) - new Date(a.bookedAt));
+
+  const tbody = document.getElementById('tbl-body');
+  const empty = document.getElementById('empty-state');
+
+  if(data.length === 0){
+    tbody.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+
+  const ptClass = {BSNL:'pt-bsnl', RAINBOW:'pt-rainbow', RAILWIRE:'pt-railwire'};
+  const stClass = {Pending:'st-pending', Confirmed:'st-confirmed', Installed:'st-installed', Cancelled:'st-cancelled'};
+  const stEmoji = {Pending:'⏳', Confirmed:'✅', Installed:'🔌', Cancelled:'❌'};
+
+  tbody.innerHTML = data.map(b => {
+    const dateFmt = b.date ? new Date(b.date+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}) : '—';
+    return `<tr>
+      <td><span class="ref-badge">${b.ref}</span></td>
+      <td><b>${b.name}</b><br><span style="font-size:11px;color:rgba(255,180,100,.4)">${b.email||''}</span></td>
+      <td><span class="partner-tag ${ptClass[b.partner]||''}">${b.partner}</span></td>
+      <td>${b.plan}<br><span style="font-size:11px;color:rgba(255,200,0,.5)">${b.speed} · ${b.price}/mo</span></td>
+      <td>${dateFmt}</td>
+      <td style="white-space:nowrap">${b.time}</td>
+      <td>${b.phone}</td>
+      <td><span class="status-tag ${stClass[b.status]||'st-pending'}" onclick="quickStatus('${b.ref}')" title="Click to change">${stEmoji[b.status]||'⏳'} ${b.status}</span></td>
+      <td style="white-space:nowrap">
+        <button class="action-btn btn-view" onclick="viewBooking('${b.ref}')">👁 View</button>
+        <button class="action-btn btn-del" onclick="deleteBooking('${b.ref}')">🗑</button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+// ── VIEW MODAL ──
+function viewBooking(ref){
+  const b = allBookings.find(x=>x.ref===ref);
+  if(!b) return;
+  activeRef = ref;
+  const dateFmt = b.date ? new Date(b.date+'T12:00:00').toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'}) : '—';
+  const bookedFmt = b.bookedAt ? new Date(b.bookedAt).toLocaleString('en-IN') : '—';
+  const rows = [
+    {l:'Booking Ref',v:`<span style="color:#FFD700;font-family:'Baloo 2',sans-serif;letter-spacing:2px">${b.ref}</span>`},
+    {l:'Status',v:`<span class="status-tag ${({Pending:'st-pending',Confirmed:'st-confirmed',Installed:'st-installed',Cancelled:'st-cancelled'})[b.status]||'st-pending'}">${b.status}</span>`},
+    {l:'Customer',v:b.name},
+    {l:'Phone',v:b.phone},
+    {l:'Email',v:b.email},
+    {l:'Address',v:b.address},
+    {l:'Property',v:b.property},
+    {l:'Access Notes',v:b.notes||'—'},
+    {l:'ISP Partner',v:b.partner},
+    {l:'Plan',v:`${b.plan} (${b.speed})`},
+    {l:'Monthly Cost',v:`<span style="color:#BBFF00;font-family:'Baloo 2',sans-serif;font-size:18px">${b.price}</span>`},
+    {l:'Install Date',v:dateFmt},
+    {l:'Time Window',v:b.time},
+    {l:'Booked At',v:bookedFmt},
+  ];
+  document.getElementById('modal-content').innerHTML = rows.map(r=>`<div class="mrow"><div class="ml">${r.l}</div><div class="mv">${r.v}</div></div>`).join('');
+  document.getElementById('modal').classList.add('show');
+}
+
+function closeModal(){ document.getElementById('modal').classList.remove('show'); activeRef = null; }
+
+// ── STATUS CHANGE ──
+function setStatus(status){
+  if(!activeRef) return;
+  const idx = allBookings.findIndex(x=>x.ref===activeRef);
+  if(idx === -1) return;
+  allBookings[idx].status = status;
+  localStorage.setItem('asa_bookings', JSON.stringify(allBookings));
+  updateStats();
+  renderTable();
+  viewBooking(activeRef); // refresh modal
+}
+
+function quickStatus(ref){
+  const cycle = ['Pending','Confirmed','Installed','Cancelled'];
+  const idx = allBookings.findIndex(x=>x.ref===ref);
+  if(idx === -1) return;
+  const cur = allBookings[idx].status;
+  const next = cycle[(cycle.indexOf(cur)+1) % cycle.length];
+  allBookings[idx].status = next;
+  localStorage.setItem('asa_bookings', JSON.stringify(allBookings));
+  updateStats();
+  renderTable();
+}
+
+// ── DELETE ──
+function deleteBooking(ref){
+  if(!confirm(`Delete booking ${ref}?`)) return;
+  allBookings = allBookings.filter(x=>x.ref!==ref);
+  localStorage.setItem('asa_bookings', JSON.stringify(allBookings));
+  updateStats();
+  renderTable();
+}
+
+function clearAll(){
+  if(!confirm('Clear ALL bookings? This cannot be undone.')) return;
+  localStorage.removeItem('asa_bookings');
+  allBookings = [];
+  updateStats();
+  renderTable();
+}
+
+// Click outside modal to close
+document.getElementById('modal').addEventListener('click', e => { if(e.target === document.getElementById('modal')) closeModal(); });
+
+// Stars
+for(let i=0;i<60;i++){
+  const s=document.createElement('div');s.className='star';
+  const sz=Math.random()*3+1;
+  s.style.cssText=`width:${sz}px;height:${sz}px;background:rgba(255,${Math.floor(Math.random()*150+80)},0,.7);left:${Math.random()*100}vw;top:${Math.random()*100}vh;animation-duration:${Math.random()*3+2}s;animation-delay:${Math.random()*3}s;`;
+  document.getElementById('sky').appendChild(s);
+}
+
+// Auto-refresh every 10 seconds
+setInterval(()=>{ if(document.getElementById('main-app').style.display !== 'none') loadBookings(); }, 10000);
+</script>
+</body>
+</html>
